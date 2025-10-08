@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Métrica Arquitetura e Design</title>
+  <link href="/src/css/output.css" rel="stylesheet">
+  <script src="/src/assets/library/p5.js"></script>
+  <script src="/src/assets/library/text-animation.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    /* Regra essencial para o layout de altura */
+    html, body {
+        height: 100%;
+    }
+    /* Mantenha suas outras regras CSS personalizadas aqui */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    /* Animações personalizadas */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateY(0); }
+      to { opacity: 0; transform: translateY(20px); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+    .animate-fade-out {
+      animation: fadeOut 0.8s ease-out forwards;
+    }
+    /* Estilos do Menu Mobile */
+    .mobile-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease-out;
+      z-index: 40; /* Abaixo do botão */
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    .menu-overlay {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+      z-index: 30; /* Abaixo do menu */
+    }
+    .menu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+/* Botão sempre acessível */
+    .menu-toggle {
+      z-index: 50; /* Acima de tudo */
+      position: fixed;
+      left: 1.5rem;
+      top: 1.5rem;
+    }
+    /* Ajuste para o header */
+    header {
+      padding-left: 4rem; /* Espaço para o botão fixo */
+    }
+    @media (min-width: 768px) {
+      .menu-toggle {
+        display: none;
+      }
+      header {
+        padding-left: 1.5rem;
+      }
+    
+    /* Slider projetos */
+    .projects-slider {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body class="font-sans text-[#174e5c]">
+ <!-- Menu Superior -->
+  <header class="fixed w-full bg-white bg-opacity-90 z-50 shadow-sm">
+    <div class="container mx-auto px-6 py-4">
+      <div class="flex items-center justify-between">
+        <!-- Botão Mobile (FIXO na esquerda) -->
+        <button id="menuToggle" class="md:hidden text-gray-600 menu-toggle">
+          <span id="menuIcon" class="material-icons text-3xl">☰</span>
+        </button>
+        
+        <!-- Logo (centralizado) -->
+        <div class="w-15 h-16 flex items-center justify-center mx-auto md:mx-0 md:mr-auto">
+          <a href="/index.html" class="block w-full h-full">
+            <img src="/src/images/semfundo.png" alt="Logo" class="w-full h-full object-cover">
+          </a>
+        </div>
+        
+        <!-- Menu Desktop (direita) -->
+        <nav class="hidden md:flex space-x-8">
+          <a href="/index.html" class="font-medium hover:text-[#47b995] transition-colors">Home</a>
+          <a href="#sobre" class="font-medium hover:text-[#47b995]  transition-colors">Sobre</a>
+          <a href="#comoatuamos" class="font-medium hover:text-[#47b995]  transition-colors">Como Projetamos</a>
+          <a href="#projetos" class="font-medium hover:text-[#47b995]  transition-colors">Projetos</a>
+          <a href="#contato1" class="font-medium hover:text-[#47b995]  transition-colors">Contato</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Menu Mobile -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-y-0 left-0 w-64 bg-white z-50 shadow-xl md:hidden pt-16">
+    <div class="p-6 h-full flex flex-col">
+      <!-- Links do menu -->
+      <nav class="flex flex-col space-y-4 flex-grow">
+        <a href="/index.html" class="text-lg font-medium hover:text-blue-600 transition-colors py-2" onclick="closeMenu()">Home</a>
+        <a href="#sobre" class="text-lg font-medium hover:text-blue-600 transition-colors py-2" onclick="closeMenu()">Sobre</a>
+        <a href="#comoatuamos" class="text-lg font-medium hover:text-blue-600 transition-colors py-2" onclick="closeMenu()">Como Projetamos</a>
+        <a href="#projetos" class="text-lg font-medium hover:text-blue-600 transition-colors py-2" onclick="closeMenu()">Projetos</a>
+        <a href="#contato1" class="text-lg font-medium hover:text-blue-600 transition-colors py-2" onclick="closeMenu()">Contato</a>
+      </nav>
+    </div>
+  </div>
+  
+  <!-- Overlay do Menu Mobile -->
+  <div id="menuOverlay" class="menu-overlay fixed inset-0 bg-black bg-opacity-50 z-40 md:hidden"></div>
+
+  <!-- Hero Section -->
+  <main>
+  <section class="relative h-screen pt-16">
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')"></div>
+    
+    <!-- Overlay escuro -->
+    <div class="absolute inset-0 bg-black bg-opacity-40"></div>
+    
+    <!-- Conteúdo -->
+    <div class="relative h-full flex items-center">
+      <div class="container mx-auto px-6 text-center text-white bg-transparent">
+        <div id="lettering" data-text="Cada detalhe pensado para refletir o que é único em você." class="flex w-full h-[300px] md:h-[600px] bg-transparent"></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Sobre -->
+  <section id="sobre" class="py-20 bg-white">
+    <div class="container mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12" data-animate>
+          <h2 class="text-3xl font-bold mb-6">Por uma arquitetura mais humana, elegante e criativa</h2>
+          <p class="text-gray-600 mb-4 leading-relaxed text-justify">
+            Métrica Arquitetura e Design é um escritório mineiro, especializado em arquitetura e design de interiores, que se dedica a criar espaços autênticos e personalizados, refletindo a essência e as necessidades de cada cliente.
+          </p>
+          <p class="text-gray-600 leading-relaxed text-justify">
+            Fundado em 2022 e sob a direção da arquiteta Jaqueline Amaral, a Métrica se distingue pela busca incansável pela excelência, acreditando que é nos detalhes que reside o poder de transformar ambientes e experiências. Nossa abordagem é focada no entendimento profundo do ser humano, no desejo de construir espaços que contem histórias e promovam conexões genuínas.
+          </p>
+        </div>
+        
+        <div class="md:w-1/2" data-animate>
+          <div class="h-70 rounded-lg overflow-hidden ">
+            <img src="/src/images/perfil.png.png" alt="Logo" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Por que escolher o nosso escritório? -->
+  
+<section id="comoatuamos" class="py-20 bg-gray-50 text-center" data-animate>
+  <!-- Título -->
+  <h2 class="text-2xl md:text-3xl font-semibold text-[#c26e2e] uppercase tracking-widest mb-6">
+    Como projetamos para você
+  </h2>
+
+  <!-- Subtítulo -->
+  <p class="text-gray-700 max-w-3xl mx-auto text-lg mb-12">
+    Na Métrica, atuamos de forma completa, do estudo inicial até o detalhamento executivo. Conheça nosso jeito de projetar.
+  </p>
+
+  <!-- Itens em colunas -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto px-6">
+    
+    <!-- Item 1 -->
+    <div>
+      <h3 class="text-[#bd8f2d] text-sm font-semibold uppercase tracking-widest mb-4">
+        · Transformamos Ideias em Espaços ·
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Elaboramos soluções funcionais, harmônicas e esteticamente marcantes para edificações novas. Um projeto completo que considera desde o contexto do terreno até a imagem final da obra.
+      </p>
+    </div>
+
+    <!-- Item 2 -->
+    <div>
+      <h3 class="text-[#bd8f2d] text-sm font-semibold uppercase tracking-widest mb-4">
+        · Garantimos Segurança e Conformidade ·
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Cuidamos de toda a documentação técnica necessária para tornar seu projeto viável e aprovado junto aos órgãos competentes.
+      </p>
+    </div>
+
+    <!-- Item 3 -->
+    <div>
+      <h3 class="text-[#bd8f2d] text-sm font-semibold uppercase tracking-widest mb-4">
+        · Refletimos Seu Estilo em Cada Detalhe ·
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Criamos interiores com alma, função e conforto. Ambientes que respeitam a identidade do cliente e valorizam cada centímetro com soluções inteligentes.
+      </p>
+    </div>
+
+    <!-- Item 4 -->
+    <div>
+      <h3 class="text-[#bd8f2d] text-sm font-semibold uppercase tracking-widest mb-4">
+        · Renovamos Sem Perder a Essência ·
+      </h3>
+      <p class="text-gray-600 text-sm leading-relaxed">
+        Quando o espaço precisa se reinventar. Redesenhamos plantas e ambientes para atender novas demandas com charme, técnica e equilíbrio.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- Seção Projetos -->
+<section id="projetos" class="py-20 bg-white" data-animate>
+  <div class="container mx-auto px-6 text-center mb-8">
+    <h2 class="text-2xl font-bold text-[#9cc952] uppercase tracking-widest">Nossos Projetos</h2>
+    <p class="text-gray-700 mt-4">Confira alguns dos trabalhos que já realizamos</p>
+  </div>
+
+  <div class="relative overflow-hidden">
+    <!-- Slider container -->
+    <div id="slider" class="flex transition-transform duration-500 ease-out">
+      <!-- Slide 1 -->
+      <a href="#projetos" class="min-w-full block">
+        <img src="/src/images/Projeto1/ES1A6807.jpg" alt="Projeto 1" class="w-full h-auto object-cover cursor-pointer hover:opacity-80 transition-opacity duration-300">
+      </a>
+
+      <!-- Slide 2 -->
+      <a href="#projetos" class="min-w-full block">
+        <img src="/src/images/Projeto1/ES1A6812.jpg" alt="Projeto 2" class="w-full h-auto object-cover cursor-pointer hover:opacity-80 transition-opacity duration-300">
+      </a>
+
+      <!-- Slide 3 -->
+      <a href="#projetos" class="min-w-full block">
+        <img src="/src/images/Projeto1/ES1A6819.jpg" alt="Projeto 3" class="w-full h-auto object-cover cursor-pointer hover:opacity-80 transition-opacity duration-300">
+      </a>
+    </div>
+
+    <!-- Botões de navegação -->
+    <button id="prevBtn" class="absolute top-1/2 left-4 transform -translate-y-1/2 flex items-center justify-center bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700">
+      <span class="material-icons">chevron_left</span>
+    </button>
+    <button id="nextBtn" class="absolute top-1/2 right-4 transform -translate-y-1/2 flex items-center justify-center bg-gray-800 text-white p-2 rounded-full hover:bg-gray-700">
+      <span class="material-icons">chevron_right</span>
+    </button>
+  </div>
+</section>
+
+  <!-- Contato -->
+<section id="contato1" class="py-16 bg-gray-50" data-animate>
+  <div class="container mx-auto px-6 flex flex-col md:flex-row items-center md:items-start justify-between gap-10">
+    
+    <!-- Coluna de Texto -->
+    <div class="md:w-1/2 text-left">
+      <h2 class="text-xl font-bold text-[#dfa1a0] uppercase tracking-widest mb-4">Contato</h2>
+      <p class="text-[#dfa1a0] mb-6">Nos acompanhe nas redes:</p>
+
+      <!-- WhatsApp -->
+      <div class="flex items-center mb-4">
+        <i class="fab fa-whatsapp mr-2 text-[#dfa1a0] text-xl"></i>
+        <span class="font-bold text-gray-800">WhatsApp:</span>
+        <a href="https://wa.me/message/EJ62FPH2UKPMD1" target="_blank"
+           class="ml-2 text-gray-700 hover:text-green-600 visited:text-gray-700 focus:text-gray-700 no-underline transition-colors">
+          (31) 97304-1825
+        </a>
+      </div>
+
+      <!-- Instagram -->
+      <div class="flex items-center mb-4">
+        <i class="fab fa-instagram mr-2 text-[#dfa1a0] text-xl"></i>
+        <span class="font-bold text-gray-800">Instagram:</span>
+        <a href="https://www.instagram.com/metrica.arquitetura/" target="_blank"
+           class="ml-2 text-gray-700 hover:text-pink-600 visited:text-gray-700 focus:text-gray-700 no-underline transition-colors">
+          Métrica Arquitetura
+        </a>
+      </div>
+
+      <!-- Email -->
+      <div class="flex items-center mb-4">
+        <i class="fas fa-envelope mr-2 text-[#dfa1a0] text-xl"></i>
+        <span class="font-bold text-gray-800">E-mail:</span>
+        <a href="mailto:contato@metricaarquitetura.com"
+           class="ml-2 text-gray-700 hover:text-red-600 visited:text-gray-700 focus:text-gray-700 no-underline transition-colors">
+          contato@metricaarquitetura.com
+        </a>
+      </div>
+
+      <!-- Endereço -->
+      <div class="flex items-start mb-6">
+        <i class="fas fa-map-marker-alt mr-2 text-[#dfa1a0] text-xl mt-1"></i>
+        <span>
+          <span class="font-bold text-gray-800">Endereço:</span>
+          <span class="ml-2 text-gray-700">
+            Rua Leopoldina Francisca de Jesus, 61<br>
+            Residencial Lagoa - Betim/MG
+          </span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Coluna da Imagem -->
+    <div class="md:w-1/2 flex justify-center">
+      <img src="/src/images/semfundo.png" alt="Ilustração Contato" class="max-w-xs md:max-w-sm">
+    </div>
+
+  </div>
+</section>
+</main>
+
+  <!-- Rodapé -->
+  <footer id="contato" class="bg-[#47b995] text-white py-16">
+    <div class="container mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-12 items-center">
+        <div class="flex justify-center md:justify-start">
+          <!-- Logo no rodapé -->
+          <div class="w-[150px] h-[170px] flex justify-center items-center bg-white">
+             <img src="/src/images/design-sem-nome-2.gif.gif" alt="Logo" class="w-full h-full object-cover">
+            </div>
+
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-6">Contato</h3>
+            <p class="mb-4 flex items-center">
+              <span class="fab fa-whatsapp mr-2"></span>
+                <a href="https://wa.me/message/EJ62FPH2UKPMD1" target="_blank" class="text-white hover:text-[#ec6061] transition-colors">
+                  WhatsApp: (31) 97304-1825
+                </a>
+            </p>
+
+            <p class="mb-4 flex items-center">
+               <span class="fas fa-envelope mr-2"></span>
+                 <a href="mailto:contato@metricaarquitetura.com" target="_blank" class="email-link text-white hover:text-[#ec6061] transition-colors">
+                    contato@metricaarquitetura.com
+                 </a>
+            </p>
+
+          <p class="flex items-start">
+            <span class="fas fa-map-marker-alt mr-2"></span>
+            Rua Leopoldina Francisca de Jesus, 61<br>
+            Residencial Lagoa - Betim/MG
+          </p>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-bold mb-6">Redes Sociais</h3>
+            <div class="flex justify-center md:justify-start space-x-4">
+              <a href="https://wa.me/message/EJ62FPH2UKPMD1" target="_blank" class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center hover:bg-green-600 transition-colors">
+                <i class="fab fa-whatsapp text-white text-xl"></i>
+              </a>
+
+              <a href="https://www.instagram.com/metrica.arquitetura/" target="_blank" class="w-10 h-10 bg-pink-500 rounded-full flex items-center justify-center hover:bg-pink-600 transition-colors">
+                 <i class="fab fa-instagram text-white text-xl"></i>
+               </a>
+             </div>
+          </div>
+
+      </div>
+      
+      <div class="border-t border-gray-700 mt-12 pt-8 text-center text-[#000000]">
+        <p>© 2022 Métrica. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Animação de scroll
+    const animateOnScroll = () => {
+      const elements = document.querySelectorAll('[data-animate]');
+      const scrollPosition = window.scrollY;
+      const lastScrollPosition = window.lastScrollPosition || 0;
+      
+      elements.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const isVisible = rect.top < window.innerHeight * 0.8;
+        
+        if (isVisible && scrollPosition > lastScrollPosition) {
+          // Rolando para baixo - aparece
+          el.classList.remove('animate-fade-out');
+          el.classList.add('animate-fade-in');
+        } else if (!isVisible && scrollPosition < lastScrollPosition) {
+          // Rolando para cima - desaparece
+          el.classList.remove('animate-fade-in');
+          el.classList.add('animate-fade-out');
+        }
+      });
+      
+      window.lastScrollPosition = scrollPosition;
+    };
+    
+    // Inicializa elementos
+    document.querySelectorAll('[data-animate]').forEach(el => {
+      el.style.opacity = '0';
+    });
+    
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+    
+    
+     // Controle do Menu Mobile
+    const menuToggle = document.getElementById('menuToggle');
+    const menuIcon = document.getElementById('menuIcon');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+    
+    function toggleMenu() {
+      const isOpen = mobileMenu.classList.toggle('open');
+      menuOverlay.classList.toggle('open');
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+      menuIcon.textContent = isOpen ? 'close' : 'menu';
+    }
+    
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      menuOverlay.classList.remove('open');
+      document.body.style.overflow = '';
+      menuIcon.textContent = 'menu';
+    }
+    
+    menuToggle.addEventListener('click', toggleMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+    // Fecha o menu ao clicar em links (mobile)
+    if (window.innerWidth < 768) {
+      document.querySelectorAll('#mobileMenu a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+    }
+    prevBtn.addEventListener('click', () => slideTo('prev'));
+    nextBtn.addEventListener('click', () => slideTo('next'));
+
+    //Slider de Projetos
+    const slider = document.getElementById('slider');
+    let currentSlide = 0;
+    const totalSlides = slider.children.length;
+
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+    });
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      slider.style.transform = `translateX(-${currentSlide * 100}%)`;
+    });
+  </script>
+</body>
+</html>
